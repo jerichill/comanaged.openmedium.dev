@@ -16,6 +16,9 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -52,7 +55,7 @@ jobs:
           path: storage/app/static
           if-no-files-found: error
 
-      - name: Deploy preview/production to Cloudflare Pages
+      - name: Deploy to Cloudflare Pages (preview or production)
         id: deploy
         # Skip gracefully until the Cloudflare secrets are configured.
         if: env.CF_TOKEN != ''
@@ -60,15 +63,16 @@ jobs:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ env.CF_TOKEN }}
           accountId: ${{ env.CF_ACCOUNT }}
-          projectName: ${{ env.CF_PROJECT }}
-          directory: storage/app/static
+          # Auto-triggers a GitHub deployment record + PR comment.
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          # Branch-name-driven: `main` -> production, anything else -> preview.
-          branch: ${{ github.ref_name }}
+          # Branch-name-driven (wrangler infers from the triggering branch):
+          #   `main`    -> production deploy
+          #   `staging` -> preview deploy (*.staging.<project>.pages.dev)
+          command: pages deploy storage/app/static --project-name=${{ env.CF_PROJECT }}
 
       - name: Print deploy URL
         if: steps.deploy.outcome == 'success'
