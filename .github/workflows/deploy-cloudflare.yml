@@ -42,12 +42,16 @@ jobs:
       - name: Build frontend assets
         run: npm ci && npm run build
 
+      # Statamic addon commands (incl. ssg) only register once the environment key exists, so
+      # create a working .env first (same pattern the guardrails workflow uses).
+      - name: Prepare .env and app key
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          echo "APP_URL=${{ vars.SITE_BASE_URL }}" >> .env
+
       - name: Generate static site
-        env:
-          # ssg bakes absolute URLs into the HTML from this value. For production this must be the
-          # final site URL. Set SITE_BASE_URL as a GitHub Actions repository VARIABLE.
-          APP_URL: ${{ vars.SITE_BASE_URL }}
-        run: php please statamic:ssg:generate
+        run: php please ssg:generate
 
       - name: Upload static site (artifact)
         uses: actions/upload-artifact@v4
