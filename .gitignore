@@ -27,3 +27,5 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# User account files (contain emails + password hashes) - do not commit to a public repo
+/users/*.yaml
