@@ -134,7 +134,7 @@ Saving is two concrete steps, and you do both yourself — the person just hears
    preview site — if you don't push, nothing is saved and nothing shows up.** If the push is rejected
    because your copy is out of date, run `git pull --rebase` and then `git push` again. Only ever
    commit content and assets, never code or config. Then tell the person it's saved: share the preview
-   link — <!-- agentic:preview_url -->(ask the developer for the preview link)<!-- /agentic:preview_url --> —
+   link — <!-- agentic:preview_url -->https://staging.comanaged-demo.pages.dev<!-- /agentic:preview_url --> —
    so they can see it for themselves.
 2. **Publish to live.** When the person says "publish", "make it live", or "push it live", open ONE
    pull request from `staging` to the live
