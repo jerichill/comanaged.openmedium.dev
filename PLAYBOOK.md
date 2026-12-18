@@ -115,25 +115,19 @@ agent-agnostic operating guide (sandbox + tooling + workflow).
 
 ## 6. Cloudflare Pages wiring (done for the demo)
 
-- Dashboard/API project **`comanaged-demo`** in the `Jerichill@gmail.com's Account`, Direct Upload,
-  `production_branch=main`.
+- Dashboard/API project **`comanaged-demo`** in the **`OpenMedium, Inc.`** account (same account the
+  client token authenticates to), Direct Upload, `production_branch=main`. The deploy workflow
+  auto-creates it on first push (`wrangler pages project create`, idempotent).
 - URLs: production `https://comanaged-demo.pages.dev` · preview `https://staging.comanaged-demo.pages.dev`.
 - Repo variables:
   - `SITE_BASE_URL = https://comanaged-demo.pages.dev` (ssg base URL baked into generated HTML)
   - `CLOUDFLARE_PROJECT_NAME = comanaged-demo`
-- Repo secret set: `CLOUDFLARE_ACCOUNT_ID`
+- Repo secrets set: `CLOUDFLARE_API_TOKEN` (Pages:Edit) + `CLOUDFLARE_ACCOUNT_ID` (`a54ae6ae…`).
 
-### ⚠️ The one manual step left (required for fully-automatic deploys)
-Create a Cloudflare API token in the dashboard
-(`https://dash.cloudflare.com` → API Tokens → Create Token → **Account › Cloudflare Pages › Edit**),
-then add it as a GitHub secret:
-
-```bash
-gh secret set CLOUDFLARE_API_TOKEN --repo openmedium/comanaged.openmedium.dev
-```
-
-Once set, **every push to `staging`/`main` auto-builds and auto-deploys**. The demo preview deployed
-here was pushed directly via the Cloudflare Direct Upload API as a one-time proof.
+### Auto-deploy is confirmed working
+A push to `staging`/`main` runs the Action (build → `ssg:generate` → `wrangler pages deploy`) and
+updates the preview/production immediately. **No manual step remains.** The Cloudflare token must be
+scoped to **Account › Cloudflare Pages › Edit** and belong to the same account as the Pages project.
 
 > Note: the demo repo is **public** because GitHub branch protection on `main` requires Pro on a
 > private repo. For real client sites keep the repo **private** and either use GitHub Pro / an org
