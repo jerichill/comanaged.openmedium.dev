@@ -60,6 +60,19 @@ jobs:
           path: storage/app/static
           if-no-files-found: error
 
+      # Create the Pages project on first deploy in the token's account (OpenMedium, Inc.).
+      # Idempotent: if it already exists, `wrangler pages project create` errors and we continue.
+      - name: Ensure Cloudflare Pages project exists
+        if: env.CF_TOKEN != ''
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
+        run: |
+          CLOUDFLARE_API_TOKEN="$CF_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT" \
+            npx wrangler@3 pages project create "$CF_PROJECT" --production-branch=main \
+            || echo "Project $CF_PROJECT already exists or create failed; continuing to deploy."
+
       - name: Deploy to Cloudflare Pages (preview or production)
         id: deploy
         # Skip gracefully until the Cloudflare secrets are configured.
