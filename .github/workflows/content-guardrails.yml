@@ -12,7 +12,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
     runs-on: ubuntu-latest
     env:
-      MAINTAINER_EMAILS: "" # agentic:maintainer_emails — space-separated maintainer git emails, filled by `agentic:setup`
+      MAINTAINER_EMAILS: "20103799+jerichill@users.noreply.github.com support@openmedium.biz" # agentic:maintainer_emails — space-separated maintainer git emails, filled by `agentic:setup`. Include every maintainer's git author email (used by both `main` and `staging` pushes).
+      MAINTAINERS: "OpenMedium jerichill" # agentic:maintainers — space-separated GitHub usernames, filled by `agentic:setup`. Include every maintainer username for the `main` guard.
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,7 +51,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
-      MAINTAINERS: "" # agentic:maintainers — space-separated GitHub usernames, filled by `agentic:setup`
+      MAINTAINERS: "OpenMedium jerichill" # agentic:maintainers — space-separated GitHub usernames, filled by `agentic:setup`. Include every maintainer username for the `main` guard.
     steps:
       - name: Fail if main was changed by anyone but a maintainer
         env:

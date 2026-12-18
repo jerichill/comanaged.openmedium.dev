@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6f6ecc84ea8b8f8b271e64410c3a9955",
+    "content-hash": "10e9778fa0e0aa0f38dbe91febd29321",
     "packages": [
         {
             "name": "ajthinking/archetype",
@@ -4817,44 +4817,6 @@
             },
             "time": "2026-12-06T00:21:54+00:00",
             "published-time": "2026-12-06T00:26:09+00:00"
-        },
-        {
-            "name": "sanderjn/statamic-agentic",
-            "version": "v1.3.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/sanderjn/statamic-agentic.git",
-                "reference": "b34fc48055930c7d99b25253ccb00f43451160d5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/sanderjn/statamic-agentic/zipball/b34fc48055930c7d99b25253ccb00f43451160d5",
-                "reference": "b34fc48055930c7d99b25253ccb00f43451160d5",
-                "shasum": ""
-            },
-            "require-dev": {
-                "laravel/pint": "^1.29",
-                "orchestra/testbench": "^9.0 || ^10.0",
-                "statamic/cms": "^6.0"
-            },
-            "type": "library",
-            "extra": {
-                "statamic": {
-                    "name": "Agentic",
-                    "description": "Page-builder scaffold + guardrails for safe AI content editing."
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "description": "Agentic — a Statamic starter kit that makes your site safely editable by an AI agent.",
-            "support": {
-                "issues": "https://github.com/sanderjn/statamic-agentic/issues",
-                "source": "https://github.com/sanderjn/statamic-agentic/tree/v1.3.0"
-            },
-            "time": "2026-11-05T11:48:39+00:00",
-            "published-time": "2026-11-08T06:33:14+00:00"
         },
         {
             "name": "scrivo/highlight.php",

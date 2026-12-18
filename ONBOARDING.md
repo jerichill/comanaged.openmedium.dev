@@ -42,7 +42,7 @@ exactly what to paste, narrate what they'll see, and verify the result yourself 
    into a sensible place such as a `Sites` folder in their home folder.
 4. Set their git identity inside the cloned folder (`git config user.name` and `git config
    user.email`): ask for their name and their own email address. Their email must NOT be one of the
-   developer's: <!-- agentic:maintainer_emails -->(run agentic:setup to fill the maintainer emails in)<!-- /agentic:maintainer_emails -->.
+   developer's: <!-- agentic:maintainer_emails -->support@openmedium.biz<!-- /agentic:maintainer_emails -->.
    If they offer one of those, use a personal address instead — this matters for the site's safety
    checks.
 5. Verify everything works: in the project folder, run `git checkout staging` and then

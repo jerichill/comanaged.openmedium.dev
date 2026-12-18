@@ -1,0 +1,78 @@
+name: Build & Deploy to Cloudflare Pages
+
+# Co-managed flow:
+#   - push/merge to `main`    -> Cloudflare Pages PRODUCTION deploy (custom domain, once approved)
+#   - push to `staging` (or any other branch) -> Cloudflare Pages PREVIEW deploy (*.pages.dev)
+#
+# IMPORTANT: Cloudflare Pages' own build image only ships PHP <= 7.4, which cannot run this
+# Statamic build. So we BUILD here in GitHub Actions (PHP 8.3+) and Pages only SERVES the static
+# output directory (storage/app/static).
+
+on:
+  push:
+    branches: [main, staging]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring, gd, bcmath, xml, intl, zip
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Build frontend assets
+        run: npm ci && npm run build
+
+      - name: Generate static site
+        env:
+          # ssg bakes absolute URLs into the HTML from this value. For production this must be the
+          # final site URL. Set SITE_BASE_URL as a GitHub Actions repository VARIABLE.
+          APP_URL: ${{ vars.SITE_BASE_URL }}
+        run: php please statamic:ssg:generate
+
+      - name: Upload static site (artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-site
+          path: storage/app/static
+          if-no-files-found: error
+
+      - name: Deploy preview/production to Cloudflare Pages
+        id: deploy
+        # Skip gracefully until the Cloudflare secrets are configured.
+        if: env.CF_TOKEN != ''
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PROJECT: ${{ vars.CLOUDFLARE_PROJECT_NAME }}
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ env.CF_TOKEN }}
+          accountId: ${{ env.CF_ACCOUNT }}
+          projectName: ${{ env.CF_PROJECT }}
+          directory: storage/app/static
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          # Branch-name-driven: `main` -> production, anything else -> preview.
+          branch: ${{ github.ref_name }}
+
+      - name: Print deploy URL
+        if: steps.deploy.outcome == 'success'
+        run: |
+          echo "Deployed branch: ${{ github.ref_name }}"
+          echo "Deploy URL: ${{ steps.deploy.outputs.url }}"
+          echo "Alias: ${{ steps.deploy.outputs.alias }}"
