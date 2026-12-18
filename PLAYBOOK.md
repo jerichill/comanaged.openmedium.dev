@@ -1,7 +1,7 @@
 # Co-Managed Statamic Demo — Reusable Playbook
 
 > **Project slug:** `comanaged.openmedium.dev`
-> **Repo:** https://github.com/jerichill/comanaged.openmedium.dev (public demo)
+> **Repo:** https://github.com/openmedium/comanaged.openmedium.dev (public demo, in the OpenMedium org)
 > **Production:** https://comanaged-demo.pages.dev · **Preview:** https://staging.comanaged-demo.pages.dev
 > **Demo of:** Statamic (Agentic kit) → GitHub Actions → Cloudflare Pages, with an agent-agnostic
 > `AGENTS.md` so any AI agent can safely edit content while a human holds the production merge gate.
@@ -18,7 +18,7 @@ code/CI ownership and human merge authority over production.
 Statamic Core (v6, flat-file, no DB) + Sander "Agentic" kit + statamic/ssg
         │  (content is YAML/Markdown in content/ ; page builder = replicator blocks)
         ▼
-    GitHub repo (jerichill/comanaged.openmedium.dev)
+    GitHub repo (openmedium/comanaged.openmedium.dev)
         └── main    (PRODUCTION, branch-protected: requires 1 approving review)
         └── staging (PREVIEW / agent work branch)
         │
@@ -129,7 +129,7 @@ Create a Cloudflare API token in the dashboard
 then add it as a GitHub secret:
 
 ```bash
-gh secret set CLOUDFLARE_API_TOKEN --repo jerichill/comanaged.openmedium.dev
+gh secret set CLOUDFLARE_API_TOKEN --repo openmedium/comanaged.openmedium.dev
 ```
 
 Once set, **every push to `staging`/`main` auto-builds and auto-deploys**. The demo preview deployed
